@@ -33,67 +33,110 @@ const {
 <!-- is:global: estos estilos aplican a TODO el sitio -->
 <style is:global>
   :root {
-    --fondo: #fffaf3;
-    --tarjeta: #ffffff;
-    --texto: #2e2a26;
-    --suave: #6f665e;
-    --principal: #b5482f; /* terracota */
-    --paja: #f6e7c8;
-    --oscuro: #2e2a26;
-    --radio: 14px;
+    --fondo: #faf6f0;
+    --superficie: #ffffff;
+    --oscuro: #2b211b;
+    --principal: #b84a27;
+    --texto: #2b211b;
+    --muted: #6e6259;
   }
 
   * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
   body {
-    margin: 0;
-    font-family: system-ui, "Segoe UI", Arial, sans-serif;
-    background: var(--fondo);
+    background-color: var(--fondo);
     color: var(--texto);
-    line-height: 1.6;
-  }
-
-  h1,
-  h2,
-  h3 {
-    line-height: 1.2;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto; /* respeta la proporción aunque el <img> tenga height */
-    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
   }
 
   .contenedor {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 24px 20px 48px;
+    padding: 32px 20px;
   }
 
-  /* Sistema de maquetación del catálogo: CSS Grid.
-     auto-fill + minmax: tantas columnas como quepan, mínimo 260px cada una. */
+  /* Header y Footer */
+  header,
+  footer {
+    background-color: var(--oscuro);
+    color: #ffffff;
+  }
+
+  header .nav-inner,
+  header > div {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 0.9rem;
+    color: #e5ddd5;
+  }
+
+  /* Grilla y tarjetas */
   .grilla {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 24px;
+    margin-top: 20px;
+  }
+
+  .card,
+  article {
+    background-color: var(--superficie);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .boton {
     display: inline-block;
-    background: var(--principal);
-    color: #fff;
-    padding: 10px 18px;
+    background-color: var(--principal);
+    color: #ffffff;
+    padding: 8px 16px;
     border-radius: 999px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 600;
     border: none;
     cursor: pointer;
   }
 
   .boton:hover {
-    background: var(--oscuro);
+    opacity: 0.9;
   }
 </style>
