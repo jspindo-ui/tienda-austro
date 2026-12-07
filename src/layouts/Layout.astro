@@ -1,8 +1,12 @@
+---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 // Props: datos que cada página le envía al layout
-const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" } = Astro.props;
+const {
+  titulo = "Tienda Austro",
+  descripcion = "Artesanías de Cuenca y del Austro ecuatoriano",
+} = Astro.props;
 ---
 
 <!doctype html>
