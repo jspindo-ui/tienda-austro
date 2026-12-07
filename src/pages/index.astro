@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+const destacados = productos.filter((p) => p.destacado);
+---
+
+<Layout titulo="Inicio" descripcion="Artesanías de Cuenca y del Austro ecuatoriano">
+  <section class="hero">
+    <h1>Tienda Austro</h1>
+    <p>Artesanías auténticas hechas en Cuenca y el Austro ecuatoriano.</p>
+    <a class="boton" href="/productos">Ver catálogo</a>
+  </section>
+
+  <section>
+    <h2>Productos destacados</h2>
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+  </section>
+</Layout>
