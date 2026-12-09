@@ -141,11 +141,7 @@ const {
   }
 </style>
 
-.boton:hover {
-    opacity: 0.9;
-  }
-
-  /* Menú horizontal sin viñetas */
+/* Menú horizontal sin viñetas */
   header .menu {
     display: flex;
     list-style: none;
@@ -157,15 +153,25 @@ const {
     font-weight: 600;
   }
 
-  /* Que el footer siempre quede al fondo de la pantalla */
+  /* Que el footer siempre quede pegado al fondo de la pantalla */
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+  }
+
   body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
 
-  main.contenedor {
-    flex: 1;
+  main {
+    flex: 1 0 auto;
     width: 100%;
+  }
+
+  footer {
+    flex-shrink: 0;
   }
 </style>
