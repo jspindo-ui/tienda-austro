@@ -140,3 +140,32 @@ const {
     opacity: 0.9;
   }
 </style>
+
+.boton:hover {
+    opacity: 0.9;
+  }
+
+  /* Menú horizontal sin viñetas */
+  header .menu {
+    display: flex;
+    list-style: none;
+    gap: 16px;
+  }
+
+  header a.activo {
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  /* Que el footer siempre quede al fondo de la pantalla */
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main.contenedor {
+    flex: 1;
+    width: 100%;
+  }
+</style>
