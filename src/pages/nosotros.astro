@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros"
+  descripcion="Conoce la historia y los valores de Tienda Austro en Cuenca."
+>
+  <section style="margin-bottom: 32px;">
+    <h1 style="margin-bottom: 12px;">Sobre Tienda Austro</h1>
+    <p style="max-width: 700px; color: var(--muted);">
+      Somos una vitrina digital dedicada a conectar el talento de los artesanos
+      del sur del Ecuador con hogares de todo el país. Cada pieza refleja
+      tradición, identidad cañari y trabajo hecho a mano en talleres locales de
+      Cuenca, Chordeleg, Gualaceo y Sígsig.
+    </p>
+  </section>
+
+  <section>
+    <h2>Nuestros pilares</h2>
+    <div class="grilla">
+      <Beneficio
+        icono="🧶"
+        titulo="100% Artesanal"
+        texto="Cada pieza es elaborada a mano por maestros artesanos del Austro ecuatoriano."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio Justo"
+        texto="Trabajamos directamente con talleres locales asegurando pagos justos sin intermediarios."
+      />
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos Seguros"
+        texto="Empacamos cada producto con cuidado para que llegue intacto a cualquier rincón del Ecuador."
+      />
+    </div>
+  </section>
+</Layout>

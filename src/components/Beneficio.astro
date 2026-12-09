@@ -1,0 +1,11 @@
+---
+const { icono, titulo, texto } = Astro.props;
+---
+
+<article class="card">
+  <div class="card-body">
+    <span style="font-size: 2rem;">{icono}</span>
+    <h3>{titulo}</h3>
+    <p style="color: var(--muted);">{texto}</p>
+  </div>
+</article>
