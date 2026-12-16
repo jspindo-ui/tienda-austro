@@ -1,11 +1,7 @@
 ---
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
 
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
-];
+const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 ---
 
 <header class="encabezado">
@@ -14,18 +10,86 @@ const enlaces = [
       <img src="/favicon.svg" alt="" width="36" height="36" />
       <span>Tienda Austro</span>
     </a>
+
+    <button
+      class="boton-menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      Menú
+    </button>
+
     <nav aria-label="Principal">
-      <ul class="menu">
+      <ul id="menu-principal" class="menu">
         {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
+          menuPrincipal.map((enlace) => {
+            const activo = esActivo(enlace.href, rutaActual);
+            return (
+              <li>
+                <a
+                  href={enlace.href}
+                  class={activo ? "activo" : ""}
+                  aria-current={activo ? "page" : undefined}
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
   </div>
 </header>
+
+<style>
+  .boton-menu {
+    display: none;
+    padding: 0.45rem 0.85rem;
+    background-color: #111827;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .barra {
+      flex-wrap: wrap;
+    }
+
+    .boton-menu {
+      display: inline-block;
+    }
+
+    nav {
+      width: 100%;
+    }
+
+    .menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .menu.abierto {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector(".boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+</script>

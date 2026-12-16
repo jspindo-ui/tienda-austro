@@ -1,0 +1,104 @@
+---
+// 404.astro · Página que aparece cuando la ruta NO existe
+// Astro la convierte en 404.html y Vercel la muestra sola.
+// Una buena 404 no deja al visitante perdido: le da caminos.
+import Layout from "../layouts/Layout.astro";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout titulo="Página no encontrada">
+  <section class="no-encontrada seccion">
+    <p class="codigo">404</p>
+    <h1>Esta página se perdió en el camino</h1>
+    <p>Puede que el enlace esté mal escrito o que el producto ya no exista. Prueba con uno de estos caminos:</p>
+
+    <div class="caminos">
+      <a class="boton" href="/">Ir al inicio</a>
+      <a class="boton boton-claro" href="/productos">Ver el catálogo</a>
+    </div>
+
+    <h2>O explora una categoría</h2>
+    <ul class="categorias">
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .no-encontrada {
+    text-align: center;
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 36px 24px;
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .codigo {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--principal);
+    margin: 0;
+    line-height: 1;
+  }
+
+  .no-encontrada h1 {
+    margin: 12px 0;
+  }
+
+  .no-encontrada p {
+    color: var(--suave);
+  }
+
+  .caminos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 32px;
+  }
+
+  .boton-claro {
+    background: var(--paja);
+    color: var(--principal);
+  }
+
+  .no-encontrada h2 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .categorias {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .categorias a {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--paja);
+    color: var(--principal);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .categorias a:hover {
+    background: var(--principal);
+    color: #fff;
+  }
+</style>

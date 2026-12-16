@@ -1,10 +1,6 @@
 // =========================================================
 // Tienda Austro · Datos de productos
 // Diseño Web · Semana 8 · Sistemas de maquetación con Astro
-// ---------------------------------------------------------
-// Por ahora los productos viven en un arreglo de JavaScript.
-// Más adelante vendrán de una base de datos o de una API.
-// Precios en dólares, con IVA 15 % incluido.
 // =========================================================
 
 export const productos = [
@@ -90,3 +86,15 @@ export const productos = [
     destacado: false,
   },
 ];
+
+// Convierte texto con tildes o espacios en una ruta limpia: "Cerámica" → "ceramica"
+export function crearSlug(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+}
+
+// Lista única de categorías
+export const categorias = [...new Set(productos.map((p) => p.categoria))];

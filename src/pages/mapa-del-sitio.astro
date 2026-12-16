@@ -1,0 +1,107 @@
+---
+// mapa-del-sitio.astro · Mapa completo de navegación del sitio
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion.js";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout
+  titulo="Mapa del sitio"
+  descripcion="Estructura completa de páginas y categorías de Tienda Austro"
+>
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+
+  <section class="mapa">
+    <h1>Mapa del sitio</h1>
+    <p class="intro">Todas las secciones, categorías y artesanías disponibles en Tienda Austro.</p>
+
+    <ul class="arbol-principal">
+      {
+        menuPrincipal
+          .filter((item) => item.href !== "/mapa-del-sitio")
+          .map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+
+              {item.href === "/productos" && (
+                <ul class="arbol-categorias">
+                  {categorias.map((cat) => {
+                    const itemsCat = productos.filter((p) => p.categoria === cat);
+                    return (
+                      <li>
+                        <a href={`/categoria/${crearSlug(cat)}`}>
+                          {cat} ({itemsCat.length})
+                        </a>
+                        <ul class="arbol-productos">
+                          {itemsCat.map((prod) => (
+                            <li>
+                              <a href={`/producto/${prod.id}`}>{prod.nombre}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .mapa {
+    background: var(--tarjeta);
+    padding: 28px;
+    border-radius: var(--radio);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .intro {
+    color: var(--suave);
+    margin-bottom: 20px;
+  }
+
+  .arbol-principal,
+  .arbol-categorias,
+  .arbol-productos {
+    list-style: none;
+    padding-left: 20px;
+    border-left: 2px solid var(--paja);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .arbol-principal {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .arbol-categorias,
+  .arbol-productos {
+    margin-top: 8px;
+  }
+
+  a {
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .arbol-productos a {
+    color: var(--texto);
+    font-weight: 400;
+  }
+
+  .arbol-productos a:hover {
+    color: var(--principal);
+  }
+</style>

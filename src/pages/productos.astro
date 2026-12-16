@@ -1,10 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
+import Migas from "../components/Migas.astro";
 import { productos } from "../data/productos.js";
 ---
 
 <Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+
   <h1>Catálogo</h1>
   <p class="contador">Mostrando {productos.length} productos</p>
 

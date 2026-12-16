@@ -1,8 +1,94 @@
 ---
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
+
 const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="pie-grid">
+    <div>
+      <h3>Tienda</h3>
+      <ul>
+        {
+          menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3>Categorías</h3>
+      <ul>
+        {
+          categorias.map((cat) => (
+            <li>
+              <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3>Tienda Austro</h3>
+      <p>Artesanías hechas a mano en el Austro ecuatoriano.</p>
+      <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca.</p>
+      <p class="copyright">
+        &copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano
+      </p>
+    </div>
+  </div>
 </footer>
+
+<style>
+  .pie-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    text-align: left;
+  }
+
+  .pie h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+  }
+
+  .pie ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pie a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  .pie a:hover {
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  .pie p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  .copyright {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+</style>

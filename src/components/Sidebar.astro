@@ -1,0 +1,80 @@
+---
+// Sidebar.astro · Barra lateral de categorías
+import { productos, categorias, crearSlug } from "../data/productos.js";
+
+const { activa = "" } = Astro.props;
+---
+
+<aside class="sidebar" aria-label="Categorías de productos">
+  <h2>Categorías</h2>
+  <ul>
+    <li>
+      <a href="/productos" class={activa === "" ? "activa" : ""}>
+        Todas ({productos.length})
+      </a>
+    </li>
+    {
+      categorias.map((cat) => {
+        const cantidad = productos.filter((p) => p.categoria === cat).length;
+        const esActiva = activa === cat;
+
+        return (
+          <li>
+            <a
+              href={`/categoria/${crearSlug(cat)}`}
+              class={esActiva ? "activa" : ""}
+              aria-current={esActiva ? "page" : undefined}
+            >
+              {cat} ({cantidad})
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</aside>
+
+<style>
+  .sidebar {
+    background: var(--tarjeta);
+    padding: 18px;
+    border-radius: var(--radio);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--principal);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  a:hover {
+    background: var(--paja);
+    color: var(--principal);
+  }
+
+  a.activa {
+    background: var(--principal);
+    color: #fff;
+    font-weight: 700;
+  }
+</style>
