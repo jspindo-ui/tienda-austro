@@ -1,0 +1,148 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto, indice) => ({
+    params: { id: String(producto.id) },
+    props: {
+      producto,
+      anterior: indice > 0 ? productos[indice - 1] : null,
+      siguiente: indice < productos.length - 1 ? productos[indice + 1] : null,
+    },
+  }));
+}
+
+const { producto, anterior, siguiente } = Astro.props;
+const slugCategoria = crearSlug(producto.categoria);
+---
+
+<Layout titulo={producto.nombre} descripcion={producto.descripcion}>
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: producto.categoria, href: `/categoria/${slugCategoria}` },
+      { texto: producto.nombre },
+    ]}
+  />
+
+  <article class="detalle">
+    <div class="imagen">
+      <img src={producto.imagen} alt={producto.nombre} />
+    </div>
+
+    <div class="info">
+      <a class="etiqueta" href={`/categoria/${slugCategoria}`}>
+        {producto.categoria}
+      </a>
+      <h1>{producto.nombre}</h1>
+      <p class="precio">${producto.precio.toFixed(2)}</p>
+      <p class="descripcion">{producto.descripcion}</p>
+
+      <div class="acciones">
+        <a class="boton" href="/productos">Volver al catálogo</a>
+      </div>
+    </div>
+  </article>
+
+  <nav class="paginacion" aria-label="Navegación entre productos">
+    <div>
+      {
+        anterior && (
+          <a class="boton boton-claro" href={`/producto/${anterior.id}`}>
+            ← {anterior.nombre}
+          </a>
+        )
+      }
+    </div>
+    <div>
+      {
+        siguiente && (
+          <a class="boton boton-claro" href={`/producto/${siguiente.id}`}>
+            {siguiente.nombre} →
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</Layout>
+
+<style>
+  .detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 28px;
+    margin-top: 16px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paja);
+    border-radius: var(--radio);
+    padding: 24px;
+  }
+
+  .imagen img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .etiqueta {
+    align-self: flex-start;
+    background: var(--paja);
+    color: var(--principal);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .precio {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--principal);
+    margin: 0;
+  }
+
+  .descripcion {
+    color: var(--suave);
+    line-height: 1.6;
+  }
+
+  .paginacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .boton-claro {
+    background: var(--paja);
+    color: var(--principal);
+  }
+
+  @media (max-width: 768px) {
+    .detalle {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+  }
+</style>
