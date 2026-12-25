@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Beneficio from "../components/Beneficio.astro";
 import Migas from "../components/Migas.astro";
 
 const migas = [
@@ -9,40 +8,54 @@ const migas = [
 ];
 ---
 
-<Layout
-  titulo="Nosotros"
-  descripcion="Conoce la historia y los valores de Tienda Austro en Cuenca."
->
+<Layout title="Nosotros | Tienda Austro">
   <Migas items={migas} />
 
-  <section style="margin-bottom: 32px;">
-    <h1 style="margin-bottom: 12px;">Sobre Tienda Austro</h1>
-    <p style="max-width: 700px; color: var(--muted);">
-      Somos una vitrina digital dedicada a conectar el talento de los artesanos
-      del sur del Ecuador con hogares de todo el país. Cada pieza refleja
-      tradición, identidad cañari y trabajo hecho a mano en talleres locales de
-      Cuenca, Chordeleg, Gualaceo y Sígsig.
-    </p>
-  </section>
+  <h1>Sobre Tienda Austro</h1>
+  <p>
+    Somos una vitrina digital dedicada a conectar el talento de los artesanos del sur del Ecuador con hogares de todo el país. Cada pieza refleja tradición, identidad cañari y trabajo hecho a mano en talleres locales de Cuenca, Chordeleg, Gualaceo y Sígsig.
+  </p>
 
-  <section>
-    <h2>Nuestros pilares</h2>
-    <div class="grilla">
-      <Beneficio
-        icono="🧶"
-        titulo="100% Artesanal"
-        texto="Cada pieza es elaborada a mano por maestros artesanos del Austro ecuatoriano."
-      />
-      <Beneficio
-        icono="🤝"
-        titulo="Comercio Justo"
-        texto="Trabajamos directamente con talleres locales asegurando pagos justos sin intermediarios."
-      />
-      <Beneficio
-        icono="🚚"
-        titulo="Envíos Seguros"
-        texto="Empacamos cada producto con cuidado para que llegue intacto a cualquier rincón del Ecuador."
-      />
-    </div>
-  </section>
+  <h2>Nuestros pilares</h2>
+  <div class="pilares">
+    <article class="tarjeta-pilar">
+      <h3>🧶 100% Artesanal</h3>
+      <p>Cada pieza es elaborada a mano por maestros artesanos del Austro ecuatoriano.</p>
+    </article>
+
+    <article class="tarjeta-pilar">
+      <h3>🤝 Comercio Justo</h3>
+      <p>Trabajamos directamente con talleres locales asegurando pagos justos sin intermediarios.</p>
+    </article>
+
+    <article class="tarjeta-pilar">
+      <h3>🚚 Envíos Seguros</h3>
+      <p>Empacamos cada producto con cuidado para que llegue intacto a cualquier rincón del Ecuador.</p>
+    </article>
+  </div>
 </Layout>
+
+<style>
+  .pilares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .tarjeta-pilar {
+    background: var(--tarjeta, #fff);
+    border-radius: var(--radio, 12px);
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .tarjeta-pilar h3 {
+    margin-top: 0;
+  }
+
+  .tarjeta-pilar p {
+    margin-bottom: 0;
+    color: var(--suave, #6b635b);
+  }
+</style>

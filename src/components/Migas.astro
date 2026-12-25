@@ -1,57 +1,50 @@
 ---
-// Migas.astro · Migas de pan (breadcrumbs)
-// Muestran dónde estás dentro del sitio: Inicio › Cerámica › Jarrón
-// Recibe un arreglo de pasos: [{ texto, href }, ...]
-// El ÚLTIMO paso es la página actual: va sin enlace.
-const { pasos = [] } = Astro.props;
+const { items = [] } = Astro.props;
 ---
 
 <nav class="migas" aria-label="Migas de pan">
   <ol>
-    {
-      pasos.map((paso, i) =>
-        i < pasos.length - 1 ? (
-          <li>
-            <a href={paso.href}>{paso.texto}</a>
-          </li>
+    {items.map((item, index) => (
+      <li>
+        {item.url ? (
+          <a href={item.url}>{item.texto}</a>
         ) : (
-          <li aria-current="page">{paso.texto}</li>
-        )
-      )
-    }
+          <span aria-current="page">{item.texto}</span>
+        )}
+        {index < items.length - 1 && <span class="separador">/</span>}
+      </li>
+    ))}
   </ol>
 </nav>
 
 <style>
-  .migas ol {
-    list-style: none;
+  .migas {
     margin: 0 0 18px;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
     font-size: 0.9rem;
-    color: var(--suave);
+    color: var(--suave, #6b635b);
   }
 
-  /* El separador › se dibuja con CSS, no se escribe en el HTML */
-  .migas li + li::before {
-    content: "›";
-    margin-right: 4px;
-    color: var(--principal);
+  .migas ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
   }
 
   .migas a {
-    color: var(--principal);
+    color: var(--principal, #9c4a1a);
     text-decoration: none;
+    font-weight: 600;
   }
 
   .migas a:hover {
     text-decoration: underline;
   }
 
-  .migas [aria-current="page"] {
-    color: var(--texto);
-    font-weight: 700;
+  .separador {
+    color: #9b9289;
   }
 </style>
