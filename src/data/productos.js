@@ -37,7 +37,7 @@ export const productos = [
     categoria: "Textiles",
     precio: 60.0,
     imagen: "/img/poncho.svg",
-    descripcion: "Chal tejido con la técnica ancestral del ikat.",
+    descripcion: "Macana artesanal teñida con la tecnica ancestral del ikat.",
     destacado: false,
   },
   {
