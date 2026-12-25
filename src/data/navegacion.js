@@ -12,8 +12,7 @@ export const menuPrincipal = [
   { texto: "Productos", href: "/productos" },
   { texto: "Nosotros", href: "/nosotros" },
   { texto: "Mapa del sitio", href: "/mapa-del-sitio" },
-  // Si ya hiciste Contacto, agrégalo aquí:
-  // { texto: "Contacto", href: "/contacto" },
+  { texto: "Contacto", href: "/contacto" },
 ];
 
 // ¿Este enlace corresponde a la página actual?

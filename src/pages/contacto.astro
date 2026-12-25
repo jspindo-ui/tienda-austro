@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+
+const migas = [
+  { texto: "Inicio", url: "/" },
+  { texto: "Contacto" },
+];
+---
+
+<Layout title="Contacto | Tienda Austro">
+  <Migas items={migas} />
+
+  <section>
+    <h1>Contacto</h1>
+    <p>¿Tienes preguntas sobre nuestros productos o artesanos? Escríbenos:</p>
+    <ul>
+      <li><strong>Correo:</strong> info@tiendaaustro.com</li>
+      <li><strong>Teléfono:</strong> +593 99 000 0000</li>
+      <li><strong>Ciudad:</strong> Cuenca, Ecuador</li>
+    </ul>
+  </section>
+</Layout>

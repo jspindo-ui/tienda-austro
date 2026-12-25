@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { artesanos } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano },
+  }));
+}
+
+const { artesano } = Astro.props;
+const migas = [
+  { texto: "Inicio", url: "/" },
+  { texto: "Artesanos", url: "/#nuestros-artesanos" },
+  { texto: artesano.nombre },
+];
+---
+
+<Layout title={`${artesano.nombre} | Tienda Austro`}>
+  <Migas items={migas} />
+
+  <section class="artesano-detalle">
+    <h1>{artesano.nombre}</h1>
+    <p><strong>Oficio:</strong> {artesano.oficio}</p>
+    <p><strong>Ciudad:</strong> {artesano.ciudad}</p>
+    <p>{artesano.descripcion}</p>
+
+    <a href="/#nuestros-artesanos">← Volver a nuestros artesanos</a>
+  </section>
+</Layout>

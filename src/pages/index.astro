@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { productos } from "../data/productos.js";
+import { artesanos } from "../data/artesanos.js";
 
 const destacados = productos.filter((p) => p.destacado);
 ---
@@ -17,6 +18,19 @@ const destacados = productos.filter((p) => p.destacado);
     <h2>Productos destacados</h2>
     <div class="grilla">
       {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+  </section>
+
+  <section id="nuestros-artesanos">
+    <h2>Nuestros artesanos</h2>
+    <div class="grilla">
+      {artesanos.map((artesano) => (
+        <article class="tarjeta">
+          <h3>{artesano.nombre}</h3>
+          <p>{artesano.oficio} · {artesano.ciudad}</p>
+          <a href={`/artesano/${artesano.slug}`}>Ver perfil</a>
+        </article>
+      ))}
     </div>
   </section>
 </Layout>

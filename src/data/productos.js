@@ -85,6 +85,24 @@ export const productos = [
     descripcion: "Tejido abrigado en telar tradicional de Nabón.",
     destacado: false,
   },
+  {
+    id: "miel-abeja-austro",
+    nombre: "Miel de abeja artesanal",
+    precio: 12.00,
+    categoria: "Alimentos",
+    imagen: "/images/miel.svg",
+    destacado: false,
+    descripcion: "Miel pura de abeja cosechada de forma tradicional en los valles del Austro ecuatoriano.",
+  },
+  {
+    id: "vasija-ceramica-chordeleg",
+    nombre: "Vasija de cerámica artesanal",
+    precio: 22.50,
+    categoria: "Cerámica",
+    imagen: "/images/vasija.svg",
+    destacado: true,
+    descripcion: "Vasija de cerámica elaborada y pintada a mano por artesanos de Chordeleg, Azuay.",
+  },
 ];
 
 // Convierte texto con tildes o espacios en una ruta limpia: "Cerámica" → "ceramica"
